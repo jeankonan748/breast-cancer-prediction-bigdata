@@ -80,14 +80,65 @@ Binary Supervised Classification.
 
 ```mermaid
 flowchart TD
-    A[Dataset] --> B[Data Cleaning]
-    B --> C[Feature Scaling]
-    C --> D[ML Models]
-    C --> E[Deep Learning Model]
-    D --> F[Evaluation]
-    E --> F
-    F --> G[Model Comparison]
 
+A[Data Acquisition]
+
+A --> B1[Tabular Dataset<br/>500k Patients - 40 Features]
+A --> B2[MRI Image Dataset<br/>12,064 Images - 4 Classes]
+
+%% ---------------- TABULAR ----------------
+B1 --> C1[Data Preprocessing]
+C1 --> D1[Missing Values Handling]
+D1 --> E1[RobustScaler]
+E1 --> F1[SMOTE]
+F1 --> G1[Feature Selection<br/>Mutual Information]
+G1 --> H1[Train / Validation / Test Split]
+
+H1 --> I1[Machine Learning Models]
+
+I1 --> J1[Logistic Regression]
+I1 --> J2[Random Forest]
+I1 --> J3[XGBoost]
+I1 --> J4[LightGBM]
+
+J1 --> K1[Hyperparameter Optimization]
+J2 --> K1
+J3 --> K1
+J4 --> K1
+
+%% ---------------- IMAGES ----------------
+B2 --> C2[Image Preprocessing]
+C2 --> D2[Resize Images]
+D2 --> E2[Normalization]
+E2 --> F2[Data Augmentation]
+F2 --> G2[Train / Validation / Test Split]
+
+G2 --> H2[Transfer Learning]
+
+H2 --> I2[EfficientNetB0]
+H2 --> I3[DenseNet121]
+H2 --> I4[ResNet50]
+H2 --> I5[MobileNetV2]
+
+%% ---------------- EVALUATION ----------------
+K1 --> L[Model Evaluation]
+I2 --> L
+I3 --> L
+I4 --> L
+I5 --> L
+
+L --> M[Performance Comparison]
+
+M --> N[Explainable AI]
+
+N --> O1[SHAP]
+N --> O2[Grad-CAM]
+
+O1 --> P[Results & Discussion]
+O2 --> P
+
+P --> Q[Future Multimodal Fusion]
+```
 ```
 
 ## 🤖 Models Implemented
