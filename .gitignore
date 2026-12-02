@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+.Python
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (keep datasets on Kaggle; do not commit patient data or large archives)
+data/
+datasets/
+*.csv
+*.tsv
+*.parquet
+*.zip
+*.7z
+*.tar
+*.gz
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Model artifacts
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.onnx
+models/checkpoints/
+
+# Experiment outputs
+outputs/
+results/raw/
+logs/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
