@@ -2,8 +2,6 @@
 __pycache__/
 *.py[cod]
 *.pyo
-*.so
-.Python
 .venv/
 venv/
 env/
@@ -11,15 +9,9 @@ env/
 .pytest_cache/
 .mypy_cache/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Data (keep datasets on Kaggle; do not commit patient data or large archives)
-data/
-datasets/
-*.csv
-*.tsv
-*.parquet
+# Local datasets and large raw files
+/data/
+/datasets/
 *.zip
 *.7z
 *.tar
@@ -28,26 +20,20 @@ datasets/
 *.dicom
 *.nii
 *.nii.gz
-*.png
-*.jpg
-*.jpeg
 *.tif
 *.tiff
 
-# Model artifacts
+# Model checkpoints and generated artifacts
+/models/checkpoints/
 *.h5
 *.keras
 *.pt
 *.pth
 *.ckpt
-*.joblib
-*.pkl
 *.onnx
-models/checkpoints/
 
-# Experiment outputs
+# Local experiment outputs and logs (curated results may be committed)
 outputs/
-results/raw/
 logs/
 *.log
 
