@@ -1,220 +1,119 @@
-<div align="center">
+# Explainable AI for Breast Lesion Classification
 
-# 🧠 Breast Cancer Prediction  
-### Machine Learning & Deep Learning for Medical Diagnosis  
+**Master 2 research project — Big Data Analytics / Artificial Intelligence**
 
-<br>
+This repository contains the code, notebooks and documentation for a comparative study of explainable artificial intelligence approaches for breast lesion classification using two independent data sources:
 
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="50"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" width="50"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg" width="50"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/scikitlearn/scikitlearn-original.svg" width="50"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg" width="50"/>
-<img src="https://www.tensorflow.org/images/colab_logo_32px.png" />
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jupyter/jupyter-original.svg" width="50"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="50"/>
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" width="50"/>
+1. **Tabular data** — supervised machine learning and SHAP.
+2. **Mammographic images** — deep learning and Grad-CAM using CBIS-DDSM.
 
-<br><br>
+The two sources are treated as **independent experimental workstreams**. No patient-level association between the tabular CSV and CBIS-DDSM is assumed. Multimodal fusion is outside the main experimental scope and is discussed only as a future research direction.
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange.svg)](https://scikit-learn.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-DeepLearning-red.svg)](https://www.tensorflow.org/)
-[![XGBoost](https://img.shields.io/badge/XGBoost-GradientBoosting-purple.svg)](https://xgboost.readthedocs.io/)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+> **Scientific status:** the tabular file `breast_cancer_40_features_1M.csv` is provisionally retained. Its original Kaggle page, provenance, license, variable definitions and data-generation process must be verified before its results are used as scientific evidence. The number of rows must not be interpreted as the number of independent patients without supporting documentation.
 
-</div>
+## Research scope
 
----
+**Working title**
 
-## 📖 Overview
+*Classification des lésions mammaires par intelligence artificielle explicable : étude comparative des approches d’apprentissage automatique sur données tabulaires et d’apprentissage profond sur images mammographiques.*
 
-This project develops an intelligent classification system to predict whether a breast tumor is **Benign (B)** or **Malignant (M)** using Machine Learning and Deep Learning models.
+**General research question**
 
-The main objective is to compare classical ML approaches with Artificial Neural Networks to determine performance differences on structured medical data.
+To what extent can machine-learning and deep-learning methods classify breast lesions from tabular data and mammographic images, respectively, and how can explainable-AI methods help interpret the resulting predictions?
 
----
+### Experimental workstreams
 
-## 🏥 Medical Context
+| Workstream | Input | Methods | Explainability |
+|---|---|---|---|
+| Tabular classification | Provisional 40-feature CSV | Logistic Regression, Random Forest, XGBoost, LightGBM (subject to audit) | SHAP |
+| Mammography classification | CBIS-DDSM | CNN and selected transfer-learning architectures | Grad-CAM |
+| Cross-workstream discussion | Results from independent datasets | Contextual comparison, limitations and error analysis | SHAP / Grad-CAM |
 
-<div align="center">
-  <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=800" width="450"/>
+The comparison is methodological, not a head-to-head comparison on a shared patient cohort.
 
-</div>
+## Data sources
 
-Breast cancer remains one of the leading causes of cancer-related deaths worldwide.  
-Early detection significantly improves survival rates.  
-Artificial Intelligence can assist medical professionals in decision-making processes.
+### Tabular source — pending provenance audit
 
----
+- Local filename: `breast_cancer_40_features_1M.csv`
+- Initial file inspection: 500,000 rows and 41 columns were observed in the supplied archive.
+- Target column reported in the file: `diagnosis`.
+- Original Kaggle dataset URL and documentation: **to be added after verification**.
 
-## 📊 Dataset Description
+### Mammography source — CBIS-DDSM
 
-The dataset includes numerical features computed from digitized images of breast mass cell nuclei.
+- Kaggle dataset: [CBIS-DDSM Breast Cancer Image Dataset](https://www.kaggle.com/datasets/awsaf49/cbis-ddsm-breast-cancer-image-dataset)
+- Scientific description: Lee et al. (2017), [A curated mammography data set for use in computer-aided detection and diagnosis research](https://doi.org/10.1038/sdata.2017.177).
+- The exact downloaded Kaggle version, file inventory, image/CSV path matching and participant identifiers must be audited before model training.
 
-### Feature Categories:
-- Radius
-- Texture
-- Perimeter
-- Area
-- Smoothness
-- Compactness
-- Concavity
-- Symmetry
-- Fractal Dimension
+**Data handling:** datasets, patient-level data, original image archives and large model artifacts are not stored in this repository. Data access and processing are performed through Kaggle inputs. Respect the source dataset's license and terms.
 
-Each feature is provided as:
-- Mean
-- Standard Error
-- Worst Value
+## Repository structure
 
-### Target Variable:
-- `M` → Malignant  
-- `B` → Benign  
-
-Binary Supervised Classification.
-
----
-
-## 🔄 Project Pipeline
-
-```mermaid
-flowchart TD
-
-A[Data Acquisition]
-
-A --> B1[Tabular Dataset<br/>500k Patients - 40 Features]
-A --> B2[MRI Image Dataset<br/>12,064 Images - 4 Classes]
-
-%% ---------------- TABULAR ----------------
-B1 --> C1[Data Preprocessing]
-C1 --> D1[Missing Values Handling]
-D1 --> E1[RobustScaler]
-E1 --> F1[SMOTE]
-F1 --> G1[Feature Selection<br/>Mutual Information]
-G1 --> H1[Train / Validation / Test Split]
-
-H1 --> I1[Machine Learning Models]
-
-I1 --> J1[Logistic Regression]
-I1 --> J2[Random Forest]
-I1 --> J3[XGBoost]
-I1 --> J4[LightGBM]
-
-J1 --> K1[Hyperparameter Optimization]
-J2 --> K1
-J3 --> K1
-J4 --> K1
-
-%% ---------------- IMAGES ----------------
-B2 --> C2[Image Preprocessing]
-C2 --> D2[Resize Images]
-D2 --> E2[Normalization]
-E2 --> F2[Data Augmentation]
-F2 --> G2[Train / Validation / Test Split]
-
-G2 --> H2[Transfer Learning]
-
-H2 --> I2[EfficientNetB0]
-H2 --> I3[DenseNet121]
-H2 --> I4[ResNet50]
-H2 --> I5[MobileNetV2]
-
-%% ---------------- EVALUATION ----------------
-K1 --> L[Model Evaluation]
-I2 --> L
-I3 --> L
-I4 --> L
-I5 --> L
-
-L --> M[Performance Comparison]
-
-M --> N[Explainable AI]
-
-N --> O1[SHAP]
-N --> O2[Grad-CAM]
-
-O1 --> P[Results & Discussion]
-O2 --> P
-
-P --> Q[Future Multimodal Fusion]
-```
+```text
+.
+├── README.md
+├── .gitignore
+├── requirements.txt
+├── configs/
+│   └── README.md
+├── notebooks/
+│   └── README.md
+├── src/
+│   ├── data/
+│   ├── preprocessing/
+│   ├── classifiers/
+│   ├── explainability/
+│   ├── evaluation/
+│   └── utils/
+├── models/
+│   └── README.md
+├── results/
+│   └── README.md
+└── docs/
+    ├── data_dictionary.md
+    ├── experimental_protocol.md
+    ├── experiment_log.md
+    └── references.md
 ```
 
-## 🤖 Models Implemented
+Notebooks will be created and executed in Kaggle, then committed here with their outputs cleaned of private data and unnecessary large artifacts. Reusable Python modules are maintained in `src/`.
 
-- Machine Learning
+## Methodological principles
 
-- Logistic Regression
+1. Audit provenance, structure, class labels, missingness, duplicates and possible synthetic generation before modeling.
+2. Define the observational unit and target explicitly for each source.
+3. Prevent target leakage; variables that encode the diagnosis are not predictors.
+4. Fit preprocessing and feature-selection steps using training data only.
+5. For mammography, keep participants disjoint across training, validation and test partitions whenever identifiers permit; investigate duplicate and related images.
+6. Keep the final test set isolated from model selection and hyperparameter tuning.
+7. Report class counts and relevant metrics, including sensitivity/recall, specificity, precision, F1-score, ROC-AUC and confusion matrices where applicable.
+8. Use SHAP and Grad-CAM as model-analysis tools, not as clinical validation.
+9. Record random seeds, package versions, data versions, split strategy and experiment configuration.
 
-- Support Vector Machine
+## Execution environment
 
-- Random Forest
+Model development and resource-intensive training are performed in Kaggle Notebooks. The repository stores source code, notebooks and research documentation. Kaggle input datasets are mounted read-only; generated artifacts should be exported deliberately and only when appropriate.
 
-## 📈 Evaluation Metrics
+## Research documentation
 
-- Accuracy
+- [Data dictionary](docs/data_dictionary.md)
+- [Experimental protocol](docs/experimental_protocol.md)
+- [Experiment log](docs/experiment_log.md)
+- [References](docs/references.md)
 
-- Precision
+## Current status
 
-- Recall
+- [x] Research scope separated into tabular and mammography workstreams.
+- [x] Multimodal fusion moved to future perspectives.
+- [ ] Verify the original Kaggle provenance of the 500,000-row tabular CSV.
+- [ ] Audit the exact Kaggle CBIS-DDSM download and metadata/image matching.
+- [ ] Establish leakage-safe splits and baseline experiments.
+- [ ] Train, evaluate and explain the models.
+- [ ] Document limitations and reproducibility details.
 
-- F1-Score
+## Citation
 
-- ROC-AUC
+For CBIS-DDSM, cite:
 
-- Confusion Matrix
-
-- Stratified Cross-Validation
-
-## 🛠 Tech Stack
-
-- Python
-
-- Pandas
-
-- NumPy
-
-- Scikit-learn
-
-- TensorFlow / Keras
-
-- XGBoost
-
-- Matplotlib
-
-- Seaborn
-
-- Jupyter Notebook
-
-## 🚀 Installation
-
-
-or ``conda``::
-
-    git clone https://github.com/your-username/breast-cancer-prediction.git
-    cd breast-cancer-prediction
-    pip install -r requirements.txt
-    jupyter notebook
-
-    
-## 🎓 Research Contribution
-
-Comparative study between ML and DL
-
-Robust evaluation via cross-validation
-
-Feature importance analysis
-
-Reproducible AI pipeline
-
-## 📄 License
-
-MIT License
-
-<div align="center">
-👨‍💻 Developed by Jean KONAN
-
-Master 2 – Big Data & Artificial Intelligence
-
-</div>
+Lee, R. S., et al. (2017). *A curated mammography data set for use in computer-aided detection and diagnosis research*. Scientific Data, 4, 170177. https://doi.org/10.1038/sdata.2017.177
